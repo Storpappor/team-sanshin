@@ -39,7 +39,8 @@ Målgrupp: föräldrar med barn. De flesta kommer in via QR-koder på affischer,
 
 - Klubbnamn på sajten: Team Sanshin. Tänkt adress: www.teamsanshin.se
 - Adress: Björngårdsgatan 15, 118 52 Stockholm, nära Mariatorget.
-- 1969: Tamas Weber, 10 dan, startar Sanshin Kan på Olofsgatan i Stockholm.
+- 1969: Tamas Weber, 10 dan, startar Sanshin Kan på Högbergsgatan på Södermalm.
+- 1975: Tamas flyttar Sanshin Kan till Olofsgatan.
 - 2011: Ken Bokelius, 7 dan, startar Sanshin Kan Södermalm på Björngårdsgatan 15.
 - 2027: nytt intag av medlemmar. Terminstart vecka 3 2027 (första pass måndag 18/1), begränsat antal platser.
 - Barn tas emot från 7 år.

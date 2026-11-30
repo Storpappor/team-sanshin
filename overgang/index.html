@@ -20,7 +20,8 @@
   .ov .integritet b{color:var(--ink)}
   .ov .godkann{display:flex;gap:12px;align-items:flex-start;font-weight:700}
   .ov .godkann input{width:22px;height:22px;margin-top:2px;accent-color:var(--purple);flex:0 0 auto}
-  .ov .done .btn{margin-top:16px;max-width:320px}
+  .ov .done .btn{margin-top:10px;max-width:320px}
+  .ov .done .familj{margin-top:18px;color:var(--ink);font-weight:700;font-size:17px}
   .ov .gomd{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .ov .btn:disabled{opacity:.6;cursor:wait}
   .ov .info{margin-top:12px;max-width:34em;padding:12px 16px;background:var(--card);border-left:4px solid var(--purple);font-weight:500}
@@ -40,7 +41,7 @@
 
 <main class="wrap ov">
   <h1 class="display">Registrera på Team Sanshin 2027</h1>
-  <p class="ingress">Registrering för vårterminen 2027. Fyll i formuläret en gång per medlem. Har ni flera i familjen skickar du ett formulär för var och en.</p>
+  <p class="ingress">Registrering för vårterminen 2027. Fyll i formuläret en gång per medlem.</p>
   <p class="info">I början av januari skickar vi ut mejl om terminsstart, gruppindelning, terminsavgift och annan information.</p>
 
   <form id="form" novalidate>
@@ -81,7 +82,8 @@
   <div class="done" id="done" role="status" hidden>
     <b class="display">Tack! Registreringen är mottagen.</b>
     <p id="done-text"></p>
-    <button class="btn ghost" type="button" id="en-till">Fyll i för en till i familjen</button>
+    <p class="familj">Är det fler i familjen som redan tränar?</p>
+    <button class="btn ghost" type="button" id="en-till">Registrera nästa familjemedlem</button>
   </div>
 </main>
 
