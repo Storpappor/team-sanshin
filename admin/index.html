@@ -187,9 +187,11 @@
     return b;
   }
 
-  function rad(rubrik, under, knappar, klass) {
-    var li = el('div', 'li'), l = el('div');
-    l.appendChild(el('div', klass || null, rubrik)); l.appendChild(el('div', 'm', under));
+  // etikett: valfri liten märkning efter rubriken, till exempel {text: 'Ny', klass: 'tag y'}
+  function rad(rubrik, under, knappar, klass, etikett) {
+    var li = el('div', 'li'), l = el('div'), r = el('div', klass || null, rubrik);
+    if (etikett) r.appendChild(el('span', etikett.klass, etikett.text));
+    l.appendChild(r); l.appendChild(el('div', 'm', under));
     var bs = el('div', 'btns'); knappar.forEach(function (k) { bs.appendChild(k); });
     li.appendChild(l); li.appendChild(bs); return li;
   }
@@ -216,7 +218,7 @@
          knapp('Ta bort', function () {
            if (!confirm('Ta bort registreringen för ' + o.namn + ', med personnummer? Det går inte att ångra.')) return;
            return gor('ta_bort_overgang', {id: o.id}, 'Registreringen är borttagen');
-         })], o.klar ? 'done' : null));
+         })], o.klar ? 'done' : null, {text: 'Befintlig medlem', klass: 'tag'}));
     });
   }
 
@@ -231,7 +233,7 @@
          knapp('Ta bort', function () {
            if (!confirm('Ta bort anmälan från ' + a.namn + '? Det går inte att ångra.')) return;
            return gor('ta_bort_anmalan', {id: a.id}, 'Anmälan är borttagen');
-         })], a.klar ? 'done' : null));
+         })], a.klar ? 'done' : null, {text: 'Ny', klass: 'tag y'}));
     });
   }
 

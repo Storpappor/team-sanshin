@@ -124,10 +124,10 @@ try {
             header('Cache-Control: no-store');
             $ut = fopen('php://output', 'w');
             fwrite($ut, "\xEF\xBB\xBF");
-            fputcsv($ut, ['Datum', 'Namn', 'Personnummer', 'Födelseår', 'Målsman', 'E-post', 'Fler e-post', 'Mobil', 'Grupp (tidiga registreringar)', 'Klar'], ';');
+            fputcsv($ut, ['Typ', 'Datum', 'Namn', 'Personnummer', 'Födelseår', 'Målsman', 'E-post', 'Fler e-post', 'Mobil', 'Grupp (tidiga registreringar)', 'Klar'], ';');
             foreach (db()->query('SELECT * FROM overgang ORDER BY id') as $o) {
                 $p = $o['personnummer'];
-                fputcsv($ut, [$o['skapad'], skydda_excel($o['namn']), substr($p, 0, 8) . '-' . substr($p, 8), substr($p, 0, 4),
+                fputcsv($ut, ['Befintlig medlem', $o['skapad'], skydda_excel($o['namn']), substr($p, 0, 8) . '-' . substr($p, 8), substr($p, 0, 4),
                     skydda_excel((string)$o['malsman']), $o['epost'], (string)$o['epost_fler'], skydda_excel((string)$o['mobil']),
                     skydda_excel($o['grupp']), $o['klar'] ? 'Ja' : 'Nej'], ';');
             }
@@ -251,9 +251,9 @@ try {
             header('Cache-Control: no-store');
             $ut = fopen('php://output', 'w');
             fwrite($ut, "\xEF\xBB\xBF"); // så att Excel förstår å, ä och ö
-            fputcsv($ut, ['Datum', 'Ärende', 'Vem', 'Födelseår', 'Namn', 'E-post', 'Mobil', 'Klar'], ';');
+            fputcsv($ut, ['Typ', 'Datum', 'Ärende', 'Vem', 'Födelseår', 'Namn', 'E-post', 'Mobil', 'Klar'], ';');
             foreach (db()->query('SELECT * FROM anmalan ORDER BY id') as $a) {
-                fputcsv($ut, [$a['skapad'], ARENDEN[$a['arende']] ?? $a['arende'], vem_text($a['vem']), $a['alder'],
+                fputcsv($ut, ['Ny', $a['skapad'], ARENDEN[$a['arende']] ?? $a['arende'], vem_text($a['vem']), $a['alder'],
                     skydda_excel($a['namn']), $a['epost'], skydda_excel((string)$a['mobil']), $a['klar'] ? 'Ja' : 'Nej'], ';');
             }
             exit;
