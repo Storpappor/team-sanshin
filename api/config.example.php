@@ -33,6 +33,9 @@ return [
     //   php -r "echo password_hash('ditt lösenord', PASSWORD_DEFAULT);"
     'admin_losen_hash' => '',
 
+    // Lösenordet för tränare (bara fliken Pass), på samma sätt. Ska vara ett annat än adminlösenordet.
+    'tranare_losen_hash' => '',
+
     // Hemlig nyckel för den dagliga påminnelsen när den körs via en adress.
     'cron_nyckel' => '',
 

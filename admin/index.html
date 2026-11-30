@@ -25,7 +25,7 @@
   <p class="msg bad" id="fel" hidden></p>
 
   <form class="form" id="login" hidden>
-    <input type="password" id="losen" autocomplete="current-password" placeholder="Lösenord" aria-label="Lösenord" required>
+    <input type="password" id="losen" autocomplete="current-password" placeholder="Lösenord (admin eller tränare)" aria-label="Lösenord, admin eller tränare" required>
     <button class="btn primary" type="submit">Logga in</button>
   </form>
 
@@ -111,6 +111,7 @@
         <button class="btn" type="submit">Lägg till</button>
       </form>
 
+      <div id="stat-del">
       <h3 class="veckorubrik">Körda pass över tid</h3>
       <p class="muted hjalp">Pass som varje instruktör har lett, månad för månad. Inställda pass räknas inte.</p>
       <div class="falt-rad">
@@ -119,6 +120,7 @@
       </div>
       <div id="statistik"></div>
       <div class="form"><a class="btn primary" id="s-excel" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Ladda ner till Excel</a></div>
+      </div>
     </section>
   </div>
 </main>
@@ -149,11 +151,15 @@
   var ARENDEN = {termin: 'Terminen', prov: 'Provträning', present: 'Presentkort'};
   var VEM = {barn: 'Barn', ungdom: 'Ungdom', du: 'Vuxen'};
   var FLIKAR = ['anmalningar', 'pass', 'instruktorer', 'overgangar'];
+  var roll = 'admin'; // 'admin' ser allt, 'tranare' bara fliken Pass
+  function tillatna() { return roll === 'tranare' ? ['pass', 'instruktorer'] : FLIKAR; }
 
   /* ---------- flikar ---------- */
   function visaFlik(namn) {
-    if (FLIKAR.indexOf(namn) < 0) namn = 'anmalningar';
+    var ok = tillatna();
+    if (ok.indexOf(namn) < 0) namn = ok[0];
     FLIKAR.forEach(function (f) {
+      $('f-' + f).hidden = ok.indexOf(f) < 0;
       $('f-' + f).setAttribute('aria-selected', String(f === namn));
       $('v-' + f).hidden = f !== namn;
     });
@@ -166,8 +172,12 @@
   function ladda() {
     return hamta('admin').then(function (j) {
       data = j;
+      roll = j.roll || 'admin';
+      document.querySelector('.lead h1').textContent = roll === 'tranare' ? 'Tränare' : 'Admin';
+      $('stat-del').hidden = roll === 'tranare'; // statistiken är bara för admin
       $('laddar').hidden = true; $('login').hidden = true; $('fel').hidden = true;
       $('innehall').hidden = false; $('logout').hidden = false;
+      visaFlik(location.hash.slice(1));
       rita();
     }).catch(function (e) {
       $('laddar').hidden = true;
@@ -204,7 +214,9 @@
     $('b-pass').textContent = saknas || ''; $('b-pass').title = saknas + ' saknar instruktör';
     var nyaOv = (data.overgangar || []).filter(function (o) { return !o.klar; }).length;
     $('b-overgangar').textContent = nyaOv || ''; $('b-overgangar').title = nyaOv + ' nya';
-    ritaAnmalningar(); ritaPass(); ritaInstruktorer(); ritaOvergangar();
+    ritaPass();
+    ritaInstruktorer();
+    if (roll === 'admin') { ritaAnmalningar(); ritaOvergangar(); }
   }
 
   function ritaOvergangar() {
@@ -390,7 +402,14 @@
   function ritaInstruktorer() {
     var ins = $('instruktorer'); ins.innerHTML = '';
     if (!data.instruktorer.length) ins.appendChild(el('div', 'li m', 'Inga instruktörer än.'));
+    var admin = roll === 'admin';
     data.instruktorer.forEach(function (i) {
+      // Tränare ser inte e-postadresserna och kan bara ta bort, inte ändra.
+      var tabort = knapp('Ta bort', function () {
+        if (!confirm('Ta bort ' + i.namn + '? Hens kommande pass blir utan instruktör, och hen försvinner ur statistiken över körda pass.')) return;
+        return gor('ta_bort_instruktor', {id: i.id}, i.namn + ' är borttagen');
+      });
+      if (!admin) { ins.appendChild(rad(i.namn, i.antal + ' pass närmaste veckorna', [tabort])); return; }
       var r = rad(i.namn, (i.epost || 'ingen e-post, får inga påminnelser') + ' · ' + i.antal + ' pass närmaste veckorna',
         [knapp('Ändra', function () {
            var f = el('form', 'form andraform'), n = el('input'), e = el('input');
@@ -405,14 +424,10 @@
              gor('andra_instruktor', {id: i.id, namn: n.value.trim(), epost: e.value.trim()}, 'Ändringen är sparad').then(function () { s.disabled = false; });
            });
            r.innerHTML = ''; r.appendChild(f); n.focus();
-         }),
-         knapp('Ta bort', function () {
-           if (!confirm('Ta bort ' + i.namn + '? Hens kommande pass blir utan instruktör, och hen försvinner ur statistiken över körda pass.')) return;
-           return gor('ta_bort_instruktor', {id: i.id}, i.namn + ' är borttagen');
-         })]);
+         }), tabort]);
       ins.appendChild(r);
     });
-    laddaStatistik();
+    if (admin) laddaStatistik();
   }
 
   /* ---------- statistik över tid ---------- */
@@ -482,7 +497,7 @@
   $('ny').addEventListener('submit', function (e) {
     e.preventDefault();
     var namn = $('ny-namn').value.trim(); if (!namn) { $('ny-namn').focus(); return; }
-    gor('ny_instruktor', {namn: namn, epost: $('ny-epost').value.trim()}, namn + ' är tillagd. Kopiera länken och skicka till hen.')
+    gor('ny_instruktor', {namn: namn, epost: $('ny-epost').value.trim()}, namn + ' är tillagd.')
       .then(function () { $('ny-namn').value = ''; $('ny-epost').value = ''; });
   });
 

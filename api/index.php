@@ -64,15 +64,21 @@ try {
 
         // ----- admin, med lösenord -----
         case 'POST login':
+            // Två lösenord: admin (allt) och tränare (bara fliken Pass).
             starta_session();
-            $hash = (string)(konfig()['admin_losen_hash'] ?? '');
-            if ($hash === '' || !password_verify((string)($in['losen'] ?? ''), $hash)) {
+            $losen = (string)($in['losen'] ?? '');
+            $roll = null;
+            foreach (['admin' => 'admin_losen_hash', 'tranare' => 'tranare_losen_hash'] as $r => $nyckel) {
+                $hash = (string)(konfig()[$nyckel] ?? '');
+                if ($hash !== '' && password_verify($losen, $hash)) { $roll = $r; break; }
+            }
+            if ($roll === null) {
                 sleep(1); // gör det långsamt att gissa
                 svara(['fel' => 'Fel lösenord.'], 401);
             }
             session_regenerate_id(true);
-            $_SESSION['admin'] = true;
-            svara(['ok' => true]);
+            $_SESSION = ['roll' => $roll];
+            svara(['ok' => true, 'roll' => $roll]);
 
         case 'POST logout':
             starta_session();
@@ -81,7 +87,8 @@ try {
             svara(['ok' => true]);
 
         case 'GET admin':
-            krav_admin();
+            krav_tranare();
+            $roll = roll();
             $pdo = db();
             $instruktorer = [];
             $antal = [];
@@ -105,7 +112,13 @@ try {
                     'grupp' => $o['grupp'], 'malsman' => $o['malsman'], 'epost' => $o['epost'], 'epost_fler' => $o['epost_fler'],
                     'mobil' => $o['mobil'], 'klar' => (bool)$o['klar'], 'ingen_bild' => (bool)$o['ingen_bild']];
             }
-            svara(['pass' => $pass, 'mallar' => $mallar, 'instruktorer' => $instruktorer, 'anmalningar' => $anmalningar, 'overgangar' => $overgangar]);
+            if ($roll === 'tranare') {
+                // Tränare ser bara det som behövs på fliken Pass: inga anmälningar, registreringar eller e-postadresser.
+                $instruktorer = array_map(fn($i) => ['id' => $i['id'], 'namn' => $i['namn'], 'antal' => $i['antal']], $instruktorer);
+                $anmalningar = [];
+                $overgangar = [];
+            }
+            svara(['roll' => $roll, 'pass' => $pass, 'mallar' => $mallar, 'instruktorer' => $instruktorer, 'anmalningar' => $anmalningar, 'overgangar' => $overgangar]);
 
         case 'POST overgang_klar':
             krav_admin();
@@ -134,7 +147,7 @@ try {
             exit;
 
         case 'POST stall_in':
-            krav_admin();
+            krav_tranare();
             $p = hitta_pass((string)($in['pass'] ?? ''));
             $orsak = trim((string)($in['orsak'] ?? ''));
             if (mb_strlen($orsak) > 200) svara(['fel' => 'Orsaken får vara högst 200 tecken.'], 400);
@@ -145,7 +158,7 @@ try {
 
         case 'POST spara_mall':
             // Lägg till eller ändra ett återkommande pass eller ett enstaka extrapass.
-            krav_admin();
+            krav_tranare();
             $m = las_mall($in);
             $pdo = db();
             if (!empty($in['id'])) {
@@ -158,7 +171,7 @@ try {
             svara(['ok' => true]);
 
         case 'POST ta_bort_mall':
-            krav_admin();
+            krav_tranare();
             ta_bort_mall((int)($in['id'] ?? 0));
             svara(['ok' => true]);
 
@@ -192,7 +205,7 @@ try {
 
         case 'POST admin_bemanna':
             // Admin sätter en instruktör på ett pass, eller tar bort hen.
-            krav_admin();
+            krav_tranare();
             $p = hitta_pass((string)($in['pass'] ?? ''));
             $id = (int)($in['instruktor'] ?? 0);
             $pdo = db();
@@ -209,7 +222,7 @@ try {
             svara(['ok' => true]);
 
         case 'POST ny_instruktor':
-            krav_admin();
+            krav_tranare(); // tränare får lägga till och ta bort tränare, men inte ändra
             $namn = trim((string)($in['namn'] ?? ''));
             $epost = trim((string)($in['epost'] ?? ''));
             if ($namn === '' || mb_strlen($namn) > 100) svara(['fel' => 'Skriv ett namn.'], 400);
@@ -227,7 +240,7 @@ try {
             svara(['ok' => true]);
 
         case 'POST ta_bort_instruktor':
-            krav_admin();
+            krav_tranare();
             $id = (int)($in['id'] ?? 0);
             $pdo = db();
             $pdo->prepare('DELETE FROM bemanning WHERE instruktor_id = ?')->execute([$id]);
@@ -275,9 +288,23 @@ function starta_session(): void {
     session_start();
 }
 
-function krav_admin(): void {
+// Vem som är inloggad: 'admin', 'tranare' eller null.
+function roll(): ?string {
     starta_session();
-    if (empty($_SESSION['admin'])) svara(['fel' => 'Logga in först.'], 401);
+    if (!empty($_SESSION['admin'])) return 'admin'; // inloggningar från före tränarrollen
+    return $_SESSION['roll'] ?? null;
+}
+
+// Allt utom fliken Pass: bara admin.
+function krav_admin(): void {
+    $r = roll();
+    if ($r === null) svara(['fel' => 'Logga in först.'], 401);
+    if ($r !== 'admin') svara(['fel' => 'Det här kräver adminlösenordet.'], 403);
+}
+
+// Fliken Pass: admin och tränare.
+function krav_tranare(): void {
+    if (!in_array(roll(), ['admin', 'tranare'], true)) svara(['fel' => 'Logga in först.'], 401);
 }
 
 // Period för statistiken: ?fran=ÅÅÅÅ-MM-DD&till=ÅÅÅÅ-MM-DD. Standard är årets början till i dag.
