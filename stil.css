@@ -62,6 +62,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-off
 .hero h1{margin-top:16px;font-size:clamp(32px,8.8vw,64px)}
 .hero .sub{margin-top:16px;max-width:32em;font-size:18px;color:var(--muted)}
 .cta-row{margin-top:22px;display:flex;flex-direction:column;gap:12px;max-width:420px}
+.cta-row .gratis{margin:0;font-size:15px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 22px;font:700 18px var(--body);text-decoration:none;text-align:center;cursor:pointer}
 .btn.primary{background:var(--purple);color:#fff;border:0;box-shadow:5px 5px 0 var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
