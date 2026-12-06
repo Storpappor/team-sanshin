@@ -54,41 +54,58 @@
   }
 
 
-  /* booking form (demo) */
+  /* interest form: one choice of who wants to try; the server gets the same fields as before */
   var form=document.getElementById('form'), done=document.getElementById('done'), err=document.getElementById('err');
-  var submit=document.getElementById('submit'), ageField=document.getElementById('age-field');
-  var whoBarn=document.getElementById('who-barn'), whoDu=document.getElementById('who-du');
-  var LABELS={termin:'Skicka anmälan',prov:'Boka provträning',present:'Beställ presentkort'};
-  var DONE={termin:'Anmälan skickad.',prov:'Provträning bokad.',present:'Beställning skickad.'};
-  function goal(){var r=form.querySelector('input[name="goal"]:checked');return r?r.value:'termin';}
-  function sync(){submit.textContent=LABELS[goal()];ageField.hidden=!whoBarn.checked;}
+  var submit=document.getElementById('submit'), ageField=document.getElementById('age-field'), age=document.getElementById('age');
+  var whoSet=form.querySelector('fieldset'), nameIn=document.getElementById('name'), email=document.getElementById('email');
+  var VEM={du:['du'],barn:['barn'],bada:['barn','du']};
+  function who(){var r=form.querySelector('input[name="who"]:checked');return r?r.value:'';}
+  function hasChild(){return who()==='barn'||who()==='bada';}
+  function sync(){ageField.hidden=!hasChild();if(who())whoSet.classList.remove('fel');}
   form.addEventListener('change',sync);
+  form.addEventListener('input',function(e){if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');});
   document.addEventListener('click',function(e){
-    var a=e.target.closest?e.target.closest('[data-goal],[data-who]'):null; if(!a)return;
-    var g=a.getAttribute('data-goal'), w=a.getAttribute('data-who');
-    if(g){var r=form.querySelector('input[name="goal"][value="'+g+'"]'); if(r)r.checked=true;}
-    if(w==='barn'){whoBarn.checked=true;whoDu.checked=false;}
-    if(w==='du'){whoDu.checked=true;whoBarn.checked=false;}
+    var a=e.target.closest?e.target.closest('a[href="#boka"]'):null; if(!a)return;
+    var w=a.getAttribute('data-who'), r=w&&document.getElementById('who-'+w);
+    if(r)r.checked=true;
     form.hidden=false;done.hidden=true;sync();
     if(dlg.open)dlg.close();
   });
-  var ERR_TEXT=err.textContent, shown=Date.now();
+  function fail(text,field){
+    err.textContent=text;err.hidden=false;
+    if(field===whoSet){whoSet.classList.add('fel');form.querySelector('input[name="who"]').focus();}
+    else if(field){field.setAttribute('aria-invalid','true');field.focus();}
+    return false;
+  }
+  function check(){
+    [age,nameIn,email].forEach(function(f){f.removeAttribute('aria-invalid');});
+    if(!who())return fail('Välj vem som vill prova.',whoSet);
+    if(hasChild()){
+      var y=age.value.trim(), now=new Date().getFullYear();
+      if(!/^\d{4}$/.test(y)||+y>now||+y<now-99)return fail('Skriv barnets födelseår med fyra siffror, till exempel 2016.',age);
+    }
+    if(!nameIn.value.trim())return fail('Fyll i ditt namn.',nameIn);
+    if(!email.value.trim()||!email.checkValidity())return fail('Fyll i en giltig e-postadress.',email);
+    err.hidden=true;return true;
+  }
+  var DONE={du:'Tränarna hör av sig till dig med en grupp som passar och en tid för din provträning.',
+    barn:'Tränarna hör av sig till dig med en grupp som passar ditt barn och en tid för provträningen.',
+    bada:'Tränarna hör av sig till dig med grupper som passar er båda och tider för provträningen.'};
+  var shown=Date.now();
   form.addEventListener('submit',function(e){
     e.preventDefault();
-    var email=document.getElementById('email');
-    var ok=document.getElementById('name').value.trim()&&email.checkValidity()&&email.value;
-    err.textContent=ERR_TEXT; err.hidden=!!ok; if(!ok)return;
+    if(!check())return;
     function finish(){
-      done.querySelector('b').textContent=DONE[goal()];
-      if(!DEMO) done.querySelector('p').textContent='Vi har skickat en bekräftelse till '+email.value.trim()+'.';
-      form.hidden=true;done.hidden=false;
+      document.getElementById('done-text').textContent=DONE[who()]+' '+(DEMO
+        ?'Det här är förhandsvisningen, så inget har skickats.'
+        :'Vi har skickat en bekräftelse till '+email.value.trim()+'.');
+      form.hidden=true;done.hidden=false;done.focus();
     }
     if(DEMO){finish();return;}
-    var who=[].map.call(form.querySelectorAll('input[name="who"]:checked'),function(i){return i.value;});
     var label=submit.textContent; submit.disabled=true; submit.textContent='Skickar …';
     fetch('api/index.php?do=anmalan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-      arende:goal(), vem:who, alder:whoBarn.checked?document.getElementById('age').value:'',
-      namn:document.getElementById('name').value, epost:email.value, mobil:document.getElementById('tel').value,
+      arende:'prov', vem:VEM[who()], alder:hasChild()?age.value.trim():'',
+      namn:nameIn.value, epost:email.value, mobil:document.getElementById('tel').value,
       webbplats:document.getElementById('webbplats').value, tid:Date.now()-shown
     })}).then(function(r){
       return r.json().catch(function(){return {};}).then(function(j){ if(!r.ok) throw new Error(j.fel||''); });
@@ -124,7 +141,7 @@
     sheet.classList.remove('loading','playing');
     screen.style.height='';
   }
-  document.getElementById('fab').addEventListener('click',openGame);
+  document.getElementById('spela').addEventListener('click',openGame);
   document.getElementById('game-close').addEventListener('click',function(){dlg.close();});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
   dlg.addEventListener('close',closeGame);
@@ -132,19 +149,18 @@
   sync();
 
   /* the fixed bar hides while the first-view buttons or the form are on screen */
-  var bar=document.getElementById('bookbar'), fab=document.getElementById('fab'), seen={hero:true,form:false};
-  function bars(){bar.hidden=seen.hero||seen.form;fab.hidden=seen.form;document.body.classList.toggle('nobar',bar.hidden);}
+  var bar=document.getElementById('bookbar'), seen={hero:true,form:false};
+  function bars(){bar.hidden=seen.hero||seen.form;document.body.classList.toggle('nobar',bar.hidden);}
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(en){seen.hero=en[0].isIntersecting;bars();},{threshold:0.5}).observe(document.querySelector('.cta-row .primary'));
-    new IntersectionObserver(function(en){seen.form=en[0].isIntersecting;bars();},{threshold:0.25}).observe(document.getElementById('boka'));
+    new IntersectionObserver(function(en){seen.form=en[0].isIntersecting;bars();},{threshold:0.12}).observe(document.getElementById('boka'));
     bars();
   }
 
-  /* scroll: phrases light up, the three years step through */
+  /* scroll: the phrases light up */
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
   var s2=document.querySelector('.s2'), lit2=Array.prototype.slice.call(s2.querySelectorAll('.lit-list li'));
-  var disc=Array.prototype.slice.call(document.querySelectorAll('.disc li'));
-  var s3=document.querySelector('.s3'), steps=Array.prototype.slice.call(s3.querySelectorAll('.st')), ticking=false;
+  var disc=Array.prototype.slice.call(document.querySelectorAll('.disc li')), ticking=false;
   function prog(el,vh){var r=el.getBoundingClientRect(), total=r.height-vh;return total>0?Math.min(1,Math.max(0,-r.top/total)):0;}
   function update(){
     ticking=false;
@@ -153,10 +169,6 @@
     var p2=prog(s2,vh);
     lit2.forEach(function(li,i){li.classList.toggle('on',p2>=0.03+i*0.1);});
     disc.forEach(function(li){li.classList.toggle('on',li.getBoundingClientRect().top<vh*0.7);});
-    var p3=prog(s3,vh), started=s3.getBoundingClientRect().top<vh*0.25;
-    var step=!started?0:(p3<0.36?1:(p3<0.7?2:3));
-    s3.classList.toggle('go',step>0);
-    steps.forEach(function(st,i){st.classList.toggle('on',i+1===step);st.classList.toggle('post',i+1<step);});
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
   window.addEventListener('scroll',onScroll,{passive:true});

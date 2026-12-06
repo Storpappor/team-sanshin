@@ -12,7 +12,7 @@ Förhandsversion att dela: https://storpappor.github.io/team-sanshin/ (GitHub Pa
 - `index.html` – huvudversionen (lila accentfärg). Sidans innehåll.
 - `stil.css` – allt utseende. Färgerna är variablerna överst.
 - `skript.js` – schemat, formuläret, spelrutan och scrolleffekterna.
-- `bilder/` – bilderna som sidan använder. `barn-svartvit.jpg`, `pixel-drom.jpg` och `pixel-dojo.jpg` används inte på sidan just nu.
+- `bilder/` – bilderna som sidan använder. `drom-*.webp` är beskärningar av `pixel-drom.jpg`, som är utskuren ur affischen. Finns originalillustrationen utan affischtext bör beskärningarna göras om från den. `barn-svartvit.jpg` och `pixel-dojo.jpg` används inte på sidan just nu.
 - `prototyp/index.html` – den ursprungliga prototypen i en enda fil (bilderna inbäddade). Behålls som facit, ändras inte.
 - `alternativ/index-rod.html` – samma sida med röd accentfärg, fortfarande i en enda fil. Skillnaden ligger i färgvariablerna överst i CSS:en.
 
@@ -26,17 +26,19 @@ Inget byggsteg behövs, men sidan ska öppnas via en lokal webbserver (inte som 
 
 ## Sidans delar, uppifrån
 
-1. Första vyn: rubrik, terminstart, två knappar (anmäl / provträna), bältesbilden.
-2. Årtalsscen (`.s3`): 1969, 2011 och 2027 zoomar in en i taget medan avsnittet ligger fast.
-3. Japansk disciplin (`.disc`): fyra meningar som tänds när de scrollas in.
-4. Tre grupper (`.s2`): barn, tonåring, vuxen. Raderna tänds en i taget medan avsnittet ligger fast.
-5. Schema: hela veckan på en gång, dagarna under varandra i telefonen och bredvid varandra på dator. Med servern går det att bläddra vecka för vecka (högst 12 veckor fram), och varje pass visar instruktören eller "Inställt". Utan server (GitHub Pages) visas bara veckomönstret från `schema.js`.
-6. Så går det till: tre steg och pris.
-7. Foton från lokalen och föräldracitat.
-8. Anmälningsformulär (`#boka`).
-9. Presentkort.
+1. Kampanjöppningen "Karate på Söder" (midnattsblå och bärnsten): affischens drömscen (`bilder/drom-*.webp`, beskuren för telefon och dator), rubrik, ingress, terminstart och två knappar: "Prova karate gratis" (till `#boka`) och "Se schema och priser" (till `#schema`).
+2. Foto från dojon.
+3. Historien (`#sedan1969`): bältesbilden, tidslinjen 1969, 2011, 2027 och ett kort som öppnar spelet i en ruta.
+4. Japansk disciplin (`.disc`): fyra meningar som tänds när de scrollas in.
+5. Tre grupper (`.s2`): barn, tonåring, vuxen. Raderna tänds en i taget medan avsnittet ligger fast.
+6. Vuxna (`#vuxna`): inbjudan till nybörjare och de som vill börja igen.
+7. Schema och priser (`#schema`, avgifterna har `#priser`): hela veckan på en gång, dagarna under varandra i telefonen och bredvid varandra på dator. Med servern går det att bläddra vecka för vecka (högst 12 veckor fram), och varje pass visar instruktören eller "Inställt". Utan server (GitHub Pages) visas bara veckomönstret från `schema.js`.
+8. Så går det till: tre steg.
+9. Foton från lokalen och föräldracitat.
+10. Intresseanmälan för provträning (`#boka`): välj "Jag själv", "Mitt barn" eller "Både jag och mitt barn" (inget är förvalt). Barnets födelseår visas och krävs bara när ett barn ska prova. Servern får samma fält som förut, med ärendet `prov`. Länken för befintliga medlemmar går till `overgang/`.
+11. Presentkort.
 
-Fast längst ner: anmälningsknapp (döljs när första vyns knapp eller formuläret syns). Flytande i hörnet: "Spela spelet", som öppnar en ruta.
+Fast längst ner: knappen "Prova karate gratis" (döljs när första vyns knapp eller formuläret syns).
 
 ## Det som är demo eller platshållare
 
@@ -72,9 +74,9 @@ Formuläret på sajten skickar till servern, utom på GitHub Pages där det fort
 
 ## Ankare för QR-koder
 
-`#boka` (anmälan), `#schema`, `#barn`, `#ungdom`, `#du`, `#sedan1969`, `#julklapp` (presentkort).
+`#boka` (intresseanmälan), `#schema`, `#priser`, `#barn`, `#ungdom`, `#du`, `#vuxna`, `#sedan1969`, `#julklapp` (presentkort).
 
-Länkar med `data-goal` eller `data-who` förväljer rätt alternativ i formuläret.
+Länkar till `#boka` med `data-who="barn"` eller `data-who="du"` förväljer vem som vill prova.
 
 ## Fakta som används på sidan
 

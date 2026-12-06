@@ -236,13 +236,14 @@ def ta_emot_anmalan(c, d):
     if not namn or len(namn) > 100: raise Fel('Fyll i ditt namn.')
     if not EPOST.match(epost) or len(epost) > 200: raise Fel('Fyll i en giltig e-postadress.')
     if mobil and not re.fullmatch(r'[0-9 +()\-]{5,40}', mobil): raise Fel('Mobilnumret ser inte rätt ut.')
-    if alder and (not alder.isdigit() or not 1 <= int(alder) <= 99): raise Fel('Åldern ser inte rätt ut.')
+    iar = date.today().year
+    if alder and (not re.fullmatch(r'\d{4}', alder) or not iar - 99 <= int(alder) <= iar): raise Fel('Skriv födelseåret med fyra siffror, till exempel 2016.')
     if not set(vem) & {'barn', 'ungdom'}: alder = ''
     c.execute('INSERT INTO anmalan (skapad, arende, vem, alder, namn, epost, mobil, klar) VALUES (?, ?, ?, ?, ?, ?, ?, 0)',
               (nu(), arende, ','.join(vem), alder or None, namn, epost, mobil or None))
     c.commit()
     s = (f"Ärende: {ARENDEN[arende]}\nVem ska träna: {vem_text(','.join(vem))}\n"
-         + (f"Barnets ålder: {alder} år\n" if alder else '')
+         + (f"Barnets födelseår: {alder}\n" if alder else '')
          + f"Namn: {namn}\nE-post: {epost}\n" + (f"Mobil: {mobil}\n" if mobil else ''))
     skicka_mejl(KLUBBEN, f'Ny anmälan: {ARENDEN[arende]} – {namn}',
                 f"En ny anmälan har kommit in via sajten.\n\n{s}\nAlla anmälningar finns på adminsidan:\n{SAJT_URL}/admin/\n")

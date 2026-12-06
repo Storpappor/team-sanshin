@@ -31,9 +31,10 @@ Målgrupp: föräldrar med barn. De flesta kommer in via QR-koder på affischer,
 - Scrolleffekterna ska vara mjuka på iPhone. Skriptet sätter bara klasser (`on`, `post`, `go`); rörelsen görs av CSS-övergångar på `transform` och `opacity`. Skala eller flytta aldrig element direkt efter scrollpositionen, det hackade på iPhone.
 - `prefers-reduced-motion` ska fortsätta ge en vanlig stillastående sida.
 - Anmälningsknappen längst ner ska finnas kvar, men döljas när första vyns knapp eller formuläret syns.
-- Ankarna ska fortsätta fungera, de används i QR-koder: `#boka`, `#schema`, `#barn`, `#ungdom`, `#du`, `#sedan1969`, `#julklapp`.
+- Ankarna ska fortsätta fungera, de används i QR-koder: `#boka`, `#schema`, `#priser`, `#barn`, `#ungdom`, `#du`, `#vuxna`, `#sedan1969`, `#julklapp`.
 - Håll det enkelt: statisk sajt utan ramverk, om inte en uppgift verkligen kräver något annat.
-- Tre typsnitt: Archivo Black (rubriker), DM Sans (brödtext), Pixelify Sans (bara speletiketter).
+- Tre typsnitt: Archivo Black (rubriker), DM Sans (brödtext), Pixelify Sans (bara korta kampanjelement i öppningen och speletiketter).
+- Kampanjöppningen är midnattsblå och bärnsten. Historia, schema, priser och formulär ska vara lugna och lättlästa.
 
 ## Fakta som är bekräftade
 

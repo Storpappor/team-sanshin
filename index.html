@@ -3,51 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Team Sanshin – Karate på Söder</title>
+<title>Karate på Söder – Team Sanshin</title>
+<meta name="description" content="Traditionell karate på Björngårdsgatan 15 på Södermalm. Barn, ungdomar och vuxna, nybörjare och du som vill börja igen. Prova gratis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
 
+<div class="oppning">
 <div class="top">
   <a class="logo" href="#start"><i aria-hidden="true"></i>TEAM SANSHIN</a>
   <a class="link" href="#schema">Schema</a>
 </div>
+</div>
 
 <main id="start">
 
-<!-- Hero -->
-<section class="hero">
+<!-- Hero: kampanjöppningen för affischerna "Karate på Söder" -->
+<section class="hero oppning">
   <div class="wrap hero-grid">
+    <picture class="hero-bild">
+      <source media="(max-width: 899px)" type="image/webp" srcset="bilder/drom-mobil-640.webp 640w, bilder/drom-mobil-1000.webp 1000w" sizes="100vw">
+      <source type="image/webp" srcset="bilder/drom-800.webp 800w, bilder/drom-1216.webp 1216w" sizes="(min-width: 1320px) 700px, 54vw">
+      <img src="bilder/pixel-drom.jpg" width="1216" height="1032" fetchpriority="high" alt="Pixelillustration: ett barn sitter framför en tjock-tv med ett karatespel och drömmer om att stå i en dojo i vit dräkt och svart bälte.">
+    </picture>
     <div class="hero-text">
-      <p class="term"><b>Terminstart v3 2027</b> Begränsat antal platser</p>
-      <h1 class="display">Traditionell karate för barn, ungdomar och föräldrar på Södermalm.</h1>
-      <p class="sub">Med rötter i en av Sveriges äldsta klubbar, Sanshin Kan – startad 1969.</p>
+      <p class="kampanj px">Drömde du om att bli karatemästare?</p>
+      <h1 class="display">Karate på Söder</h1>
+      <p class="sub">Traditionell karate på Björngårdsgatan 15. Här tränar barn, ungdomar och vuxna. Du är välkommen både som nybörjare och om du vill börja igen.</p>
+      <p class="term"><b class="px">Terminstart</b> Måndag 18 januari 2027, vecka 3</p>
       <div class="cta-row">
-        <a class="btn primary" href="#boka" data-goal="termin">Anmäl er till terminen</a>
-        <p class="gratis">Första träningen är en gratis provträning, så ni kan känna efter innan ni bestämmer er.</p>
+        <a class="btn primary" href="#boka">Prova karate gratis</a>
+        <a class="btn ghost" href="#schema">Se schema och priser</a>
       </div>
     </div>
-    <figure class="hero-fig"><img src="bilder/balte-svartvit.jpg" width="904" height="530" alt="Svartvitt foto: åldrade händer knyter ett slitet svart bälte"><figcaption>Sanshin Kan, Stockholm. Sedan 1969.</figcaption></figure>
   </div>
 </section>
 
-<!-- Scene 3 -->
-<section class="scene s3" id="sedan1969" aria-label="Historien sedan 1969">
-  <div class="pin">
-    <div class="s3-black" aria-hidden="true"></div>
-    <div class="st st1">
-      <div class="yr"><span class="y-dark" aria-hidden="true">1969</span><span class="y-light">1969</span></div>
-      <p class="tx">Tamas Weber, 10 dan, startar Sanshin Kan på Högbergsgatan på Södermalm.</p>
-    </div>
-    <div class="st st2">
-      <div class="yr">2011</div>
-      <p class="tx">Ken Bokelius, 7 dan, startar Sanshin Kan Södermalm på Björngårdsgatan 15.</p>
-    </div>
-    <div class="st st3">
-      <div class="yr">2027</div>
-      <p class="tx">Traditionen fortsätter med intag för nya medlemmar. <a href="#boka" data-goal="termin">Anmäl er</a></p>
+<!-- Dojon: riktigt foto direkt efter den tecknade öppningen -->
+<section class="dojo">
+  <div class="wrap">
+    <figure class="foto"><img src="bilder/dojo-1000.webp" srcset="bilder/dojo-600.webp 600w, bilder/dojo-1000.webp 1000w" sizes="(min-width: 1040px) 996px, calc(100vw - 44px)" width="1000" height="668" decoding="async" alt="Träning i dojon: par övar svep och nedtagningar på de röda och gröna mattorna."><figcaption>Dojon på Björngårdsgatan 15, nära Mariatorget.</figcaption></figure>
+  </div>
+</section>
+
+<!-- Historien: bältet, tidslinjen och spelet -->
+<section class="historia" id="sedan1969">
+  <div class="wrap">
+    <h2 class="display">Sedan 1969</h2>
+    <div class="historia-grid">
+      <figure class="foto balte"><img src="bilder/balte-svartvit.jpg" width="904" height="530" loading="lazy" decoding="async" alt="Svartvitt foto: åldrade händer knyter ett slitet svart bälte"></figure>
+      <ol class="tidslinje">
+        <li><b class="display">1969</b><span>Tamas Weber, 10 dan, startar Sanshin Kan på Högbergsgatan på Södermalm.</span></li>
+        <li><b class="display">2011</b><span>Ken Bokelius, 7 dan, startar Sanshin Kan Södermalm på Björngårdsgatan 15.</span></li>
+        <li><b class="display">2027</b><span>Traditionen fortsätter med intag för nya medlemmar. <a href="#boka">Prova gratis</a></span></li>
+      </ol>
+      <div class="spelkort">
+        <img src="bilder/spel-tamas.jpg" width="624" height="400" loading="lazy" decoding="async" alt="Master Tamas, spelets huvudperson, med knuten näve">
+        <div>
+          <h3 class="px">Master Tamas: Siege of Sanshin</h3>
+          <p>Klubbens eget arkadspel. Försvara dojon som Tamas.</p>
+          <button class="btn spela" type="button" id="spela" aria-haspopup="dialog">Spela spelet</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -70,7 +89,7 @@
   <div class="pin">
     <div class="s2-grid">
       <div id="barn">
-        <p class="who"><span>Ditt barn, från 7 år</span><a href="#boka" data-who="barn">Anmäl</a></p>
+        <p class="who"><span>Ditt barn, från 7 år</span><a href="#boka" data-who="barn">Prova gratis</a></p>
         <ul class="lit-list">
           <li>Mindre skärmtid.</li>
           <li>Lär sig lyssna och vänta.</li>
@@ -78,7 +97,7 @@
         </ul>
       </div>
       <div id="ungdom">
-        <p class="who"><span>Din tonåring</span><a href="#boka" data-who="barn">Anmäl</a></p>
+        <p class="who"><span>Din tonåring</span><a href="#boka" data-who="barn">Prova gratis</a></p>
         <ul class="lit-list">
           <li>Självförtroende.</li>
           <li>Fokus.</li>
@@ -86,7 +105,7 @@
         </ul>
       </div>
       <div id="du">
-        <p class="who"><span>Du själv</span><a href="#boka" data-who="du">Anmäl</a></p>
+        <p class="who"><span>Du själv</span><a href="#boka" data-who="du">Prova gratis</a></p>
         <ul class="lit-list">
           <li>Starkare kropp.</li>
           <li>Må bättre.</li>
@@ -97,16 +116,41 @@
   </div>
 </section>
 
-<!-- Schedule -->
+<!-- Vuxna: inbjudan till både nybörjare och de som vill börja igen -->
+<section class="vuxna" id="vuxna">
+  <div class="wrap">
+    <div class="vuxna-kort">
+      <h2 class="display">Vuxna</h2>
+      <p class="rad"><b>Aldrig tränat karate?</b> Du börjar från noll, i din egen takt.</p>
+      <p class="rad"><b>Tränade du förr?</b> Kom tillbaka och börja igen, hur länge sedan det än var.</p>
+      <div class="vuxna-val">
+        <a class="btn primary" href="#boka" data-who="du">Prova vuxenträning gratis</a>
+        <a class="textlank" href="#schema">Se vuxnas tider</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Schedule and fees -->
 <section class="sched" id="schema">
   <div class="wrap">
-    <h2 class="display">Schema</h2>
+    <h2 class="display">Schema och priser</h2>
     <div class="weeknav" id="weeknav" hidden>
       <button type="button" id="wk-prev" aria-label="Föregående vecka">←</button>
       <b id="wk-label" aria-live="polite"></b>
       <button type="button" id="wk-next" aria-label="Nästa vecka">→</button>
     </div>
-    <div class="weekgrid" id="weekgrid"></div>  </div>
+    <div class="weekgrid" id="weekgrid"></div>
+    <div class="priser" id="priser">
+      <h3>Terminsavgift</h3>
+      <dl>
+        <div><dt>Barn</dt><dd>2 800 kr</dd></div>
+        <div><dt>Vuxna, 18 år och uppåt</dt><dd>3 000 kr</dd></div>
+        <div><dt>Provträning</dt><dd>Gratis</dd></div>
+      </dl>
+      <p>Första träningen är en gratis provträning, så du kan känna efter innan du bestämmer dig för terminen.</p>
+    </div>
+  </div>
 </section>
 
 <!-- Steps -->
@@ -114,11 +158,10 @@
   <div class="wrap">
     <h2 class="display">Så går det till</h2>
     <ol>
-      <li><b>Anmäl er här.</b><span>Det tar en minut. Skriv vem som ska träna och barnets födelseår.</span></li>
-      <li><b>Vi hör av oss med en grupp.</b><span>Tränarna placerar efter ålder och erfarenhet.</span></li>
-      <li><b>Första passet v3 2027.</b><span>Kom tio minuter innan. Dräkt behövs inte första gången.</span></li>
+      <li><b>Anmäl intresse här.</b><span>Det tar en minut. Välj vem som vill prova. För barn behöver vi födelseåret.</span></li>
+      <li><b>Tränarna hör av sig med en grupp.</b><span>De placerar efter ålder och erfarenhet.</span></li>
+      <li><b>Första passet vecka 3 2027.</b><span>Kom tio minuter innan. Dräkt behövs inte första gången.</span></li>
     </ol>
-    <p class="price">Terminsavgift: barn 2 800 kr · vuxna (18 år och uppåt) 3 000 kr</p>
   </div>
 </section>
 
@@ -128,9 +171,8 @@
     <h2 class="dold-rubrik">Bilder från dojon</h2>
     <div class="ph-grid">
       <figure class="foto wide"><img src="bilder/gruppbild-1400.jpg" srcset="bilder/gruppbild-800.jpg 800w, bilder/gruppbild-1400.jpg 1400w" sizes="(min-width: 1040px) 996px, calc(100vw - 44px)" width="1400" height="911" loading="lazy" decoding="async" alt="Gruppbild i dojon: ungdomar och vuxna i vita dräkter med bälten i olika färger framför klubbens blå banderoll med lagerkransen."></figure>
-      <figure class="foto"><img src="bilder/dojo-1000.webp" srcset="bilder/dojo-600.webp 600w, bilder/dojo-1000.webp 1000w" sizes="(min-width: 1040px) 492px, calc(50vw - 28px)" width="1000" height="668" loading="lazy" decoding="async" alt="Träning i dojon: par övar svep och nedtagningar på de röda och gröna mattorna."></figure>
       <figure class="foto"><img src="bilder/instruktorer-1000.webp" srcset="bilder/instruktorer-600.webp 600w, bilder/instruktorer-1000.webp 1000w" sizes="(min-width: 1040px) 492px, calc(50vw - 28px)" width="1000" height="643" loading="lazy" decoding="async" alt="Grupp i vita dräkter med blå och röda handskar, de flesta med svarta bälten."></figure>
-      <figure class="foto wide"><img src="bilder/barn-led-1000.jpg" srcset="bilder/barn-led-600.jpg 600w, bilder/barn-led-1000.jpg 1000w" sizes="(min-width: 1040px) 996px, calc(100vw - 44px)" width="1000" height="695" loading="lazy" decoding="async" alt="Barn i vita dräkter med gula, orange och gröna bälten står på led längs mattan i dojon, med två instruktörer framför sig."></figure>
+      <figure class="foto"><img src="bilder/barn-led-1000.jpg" srcset="bilder/barn-led-600.jpg 600w, bilder/barn-led-1000.jpg 1000w" sizes="(min-width: 1040px) 492px, calc(50vw - 28px)" width="1000" height="695" loading="lazy" decoding="async" alt="Barn i vita dräkter med gula, orange och gröna bälten står på led längs mattan i dojon, med två instruktörer framför sig."></figure>
     </div>
     <!-- Dolt tills klubben har ett godkänt citat från en förälder: ta bort hidden och fyll i texten. -->
     <p class="quote" hidden>”[Citat från en förälder som tränar tillsammans med sitt barn.]”<span>[Namn, förälder]</span></p>
@@ -140,29 +182,30 @@
 <!-- Book -->
 <section class="book" id="boka">
   <div class="wrap">
-    <h2 class="display">Anmäl er till terminen</h2>
-    <p>Start v3 2027 i dojon på Björngårdsgatan 15, nära Mariatorget. Platserna är begränsade. Första träningen är en gratis provträning.</p>
+    <h2 class="display">Prova karate gratis</h2>
+    <p>Anmäl intresse här, så hör tränarna av sig med en grupp som passar och en tid för provträningen. Provträningen är gratis och du binder dig inte till något. Terminen startar vecka 3 2027 i dojon på Björngårdsgatan 15, nära Mariatorget, och platserna är begränsade.</p>
     <p class="overgang-lank">Tränar du redan i Sanshin Kan Södermalm? <a href="overgang/">Registrera dig på Team Sanshin 2027 här.</a></p>
     <form id="form" novalidate>
       <fieldset>
-        <legend>Vem ska träna?</legend>
-        <label class="opt"><input type="checkbox" name="who" value="barn" id="who-barn" checked><span>Mitt barn</span></label>
-        <label class="opt"><input type="checkbox" name="who" value="du" id="who-du"><span>Jag själv</span></label>
+        <legend>Vem vill prova?</legend>
+        <label class="opt"><input type="radio" name="who" value="du" id="who-du"><span>Jag själv</span></label>
+        <label class="opt"><input type="radio" name="who" value="barn" id="who-barn"><span>Mitt barn</span></label>
+        <label class="opt"><input type="radio" name="who" value="bada" id="who-bada"><span>Både jag och mitt barn</span></label>
       </fieldset>
-      <div class="field" id="age-field"><label for="age">Födelseår</label><input id="age" type="number" inputmode="numeric" min="1900" max="2100" placeholder="till exempel 2016"></div>
+      <div class="field" id="age-field" hidden><label for="age">Barnets födelseår</label><input id="age" type="number" inputmode="numeric" min="1900" max="2100" placeholder="till exempel 2016" aria-describedby="age-hjalp"><span class="hjalp" id="age-hjalp">Tränarna väljer grupp efter barnets ålder. Ditt eget födelseår behövs inte.</span></div>
       <div class="field"><label for="name">Ditt namn</label><input id="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="email">E-post</label><input id="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label for="tel">Mobil</label><input id="tel" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="tel">Mobil (valfritt)</label><input id="tel" type="tel" autocomplete="tel"></div>
       <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="webbplats">Lämna tomt</label><input id="webbplats" type="text" tabindex="-1" autocomplete="off"></div>
       <div class="bildinfo">
         <p>Vi tar ibland bilder på träningar som kan publiceras, till exempel här på sajten. Vill ni inte att bilder där ni syns publiceras? Meddela oss på <a href="mailto:info@teamsanshin.se">info@teamsanshin.se</a> eller svara på bekräftelsemejlet.</p>
       </div>
-      <p class="err" id="err" role="alert" hidden>Fyll i namn och en giltig e-postadress.</p>
-      <button class="btn primary" type="submit" id="submit">Skicka anmälan</button>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn primary" type="submit" id="submit">Anmäl intresse för provträning</button>
     </form>
-    <div class="done" id="done" role="status" hidden>
-      <b class="display">Anmälan skickad.</b>
-      <p>Demo: på den riktiga sajten går anmälan till klubben och du får ett mejl med grupp och tid. Inget har skickats nu.</p>
+    <div class="done" id="done" role="status" tabindex="-1" hidden>
+      <b class="display">Intresseanmälan skickad.</b>
+      <p id="done-text"></p>
     </div>
   </div>
 </section>
@@ -185,9 +228,7 @@
 
 <footer>Team Sanshin – karate på Söder, med rötter i Sanshin Kan sedan 1969<br><a class="admin-link" href="admin/">Admin</a></footer>
 
-<button class="fab" type="button" id="fab" aria-haspopup="dialog"><img src="bilder/spel-tamas.jpg" width="624" height="400" alt=""><span>Spela spelet</span></button>
-
-<div class="bookbar" id="bookbar"><a href="#boka" data-goal="termin">Anmäl er – start v3 2027</a></div>
+<div class="bookbar" id="bookbar"><a href="#boka">Prova karate gratis</a></div>
 
 <dialog id="game" aria-labelledby="game-title">
   <div class="sheet">
@@ -204,7 +245,7 @@
     </div>
     <p class="sheet-alt"><a href="https://storpappor.github.io/tamas-mobile-preview/combined/" target="_blank" rel="noopener">Öppna spelet i en ny flik</a></p>
     <p class="sheet-line">Level 1 är på skärmen. Resten är på mattan.</p>
-    <a class="btn primary" href="#boka" id="game-book" data-goal="termin">Anmäl er till terminen</a>
+    <a class="btn primary" href="#boka" id="game-book">Prova karate gratis</a>
   </div>
 </dialog>
 
