@@ -110,7 +110,7 @@ try {
                 $overgangar[] = ['id' => (int)$o['id'], 'skapad' => $o['skapad'], 'namn' => $o['namn'],
                     'personnummer' => dolt_personnummer($o['personnummer']), 'fodelsear' => substr($o['personnummer'], 0, 4),
                     'grupp' => $o['grupp'], 'malsman' => $o['malsman'], 'epost' => $o['epost'], 'epost_fler' => $o['epost_fler'],
-                    'mobil' => $o['mobil'], 'klar' => (bool)$o['klar'], 'ingen_bild' => (bool)$o['ingen_bild']];
+                    'mobil' => $o['mobil'], 'kommentar' => $o['kommentar'], 'klar' => (bool)$o['klar'], 'ingen_bild' => (bool)$o['ingen_bild']];
             }
             if ($roll === 'tranare') {
                 // Tränare ser bara det som behövs på fliken Pass: inga anmälningar, registreringar eller e-postadresser.
@@ -137,12 +137,12 @@ try {
             header('Cache-Control: no-store');
             $ut = fopen('php://output', 'w');
             fwrite($ut, "\xEF\xBB\xBF");
-            fputcsv($ut, ['Typ', 'Datum', 'Namn', 'Personnummer', 'Födelseår', 'Målsman', 'E-post', 'Fler e-post', 'Mobil', 'Grupp (tidiga registreringar)', 'Klar'], ';');
+            fputcsv($ut, ['Typ', 'Datum', 'Namn', 'Personnummer', 'Födelseår', 'Målsman', 'E-post', 'Fler e-post', 'Mobil', 'Grupp (tidiga registreringar)', 'Kommentar', 'Klar'], ';');
             foreach (db()->query('SELECT * FROM overgang ORDER BY id') as $o) {
                 $p = $o['personnummer'];
                 fputcsv($ut, ['Befintlig medlem', $o['skapad'], skydda_excel($o['namn']), substr($p, 0, 8) . '-' . substr($p, 8), substr($p, 0, 4),
                     skydda_excel((string)$o['malsman']), $o['epost'], (string)$o['epost_fler'], skydda_excel((string)$o['mobil']),
-                    skydda_excel($o['grupp']), $o['klar'] ? 'Ja' : 'Nej'], ';');
+                    skydda_excel($o['grupp']), skydda_excel((string)$o['kommentar']), $o['klar'] ? 'Ja' : 'Nej'], ';');
             }
             exit;
 
@@ -264,10 +264,10 @@ try {
             header('Cache-Control: no-store');
             $ut = fopen('php://output', 'w');
             fwrite($ut, "\xEF\xBB\xBF"); // så att Excel förstår å, ä och ö
-            fputcsv($ut, ['Typ', 'Datum', 'Ärende', 'Vem', 'Födelseår', 'Namn', 'E-post', 'Mobil', 'Klar'], ';');
+            fputcsv($ut, ['Typ', 'Datum', 'Ärende', 'Vem', 'Födelseår', 'Namn', 'E-post', 'Mobil', 'Kommentar', 'Klar'], ';');
             foreach (db()->query('SELECT * FROM anmalan ORDER BY id') as $a) {
                 fputcsv($ut, ['Ny', $a['skapad'], ARENDEN[$a['arende']] ?? $a['arende'], vem_text($a['vem']), $a['alder'],
-                    skydda_excel($a['namn']), $a['epost'], skydda_excel((string)$a['mobil']), $a['klar'] ? 'Ja' : 'Nej'], ';');
+                    skydda_excel($a['namn']), $a['epost'], skydda_excel((string)$a['mobil']), skydda_excel((string)$a['kommentar']), $a['klar'] ? 'Ja' : 'Nej'], ';');
             }
             exit;
 
@@ -352,6 +352,13 @@ function vem_text(string $vem): string {
     return implode(', ', array_map(fn($v) => VEM[$v] ?? $v, array_filter(explode(',', $vem))));
 }
 
+// Fri kommentar från formulären, högst 1000 tecken.
+function las_kommentar(array $in): string {
+    $k = trim(str_replace("\r", '', (string)($in['kommentar'] ?? '')));
+    if (mb_strlen($k) > 1000) svara(['fel' => 'Kommentaren är för lång (högst 1000 tecken).'], 400);
+    return $k;
+}
+
 // Hindrar att Excel tolkar en cell som en formel.
 function skydda_excel(string $s): string {
     return preg_match('/^[=+\-@]/', $s) ? "'" . $s : $s;
@@ -379,15 +386,17 @@ function ta_emot_anmalan(array $in): array {
     if ($alder !== '' && (!preg_match('/^\d{4}$/', $alder) || (int)$alder < $iar - 99 || (int)$alder > $iar)) svara(['fel' => 'Skriv födelseåret med fyra siffror, till exempel 2016.'], 400);
     if (!array_intersect($vem, ['barn', 'ungdom'])) $alder = '';
 
+    $kommentar = las_kommentar($in);
     $ingenBild = empty($in['ingen_bild']) ? 0 : 1;
-    db()->prepare('INSERT INTO anmalan (skapad, arende, vem, alder, namn, epost, mobil, klar, ingen_bild) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)')
-        ->execute([nu(), $arende, implode(',', $vem), $alder ?: null, $namn, $epost, $mobil ?: null, $ingenBild]);
+    db()->prepare('INSERT INTO anmalan (skapad, arende, vem, alder, namn, epost, mobil, klar, ingen_bild, kommentar) VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)')
+        ->execute([nu(), $arende, implode(',', $vem), $alder ?: null, $namn, $epost, $mobil ?: null, $ingenBild, $kommentar ?: null]);
 
     $sammanfattning = "Ärende: " . ARENDEN[$arende] . "\n"
         . "Vem ska träna: " . vem_text(implode(',', $vem)) . "\n"
         . ($alder !== '' ? "Barnets födelseår: $alder\n" : '')
         . "Namn: $namn\nE-post: $epost\n"
-        . ($mobil !== '' ? "Mobil: $mobil\n" : '');
+        . ($mobil !== '' ? "Mobil: $mobil\n" : '')
+        . ($kommentar !== '' ? "Kommentar: $kommentar\n" : '');
 
     $k = konfig();
     return [
@@ -432,14 +441,16 @@ function ta_emot_overgang(array $in): array {
     if ($mobil !== '' && !preg_match('/^[0-9 +()\-]{5,40}$/', $mobil)) svara(['fel' => 'Mobilnumret ser inte rätt ut.'], 400);
     if (empty($in['godkann'])) svara(['fel' => 'Kryssa i att du har läst hur uppgifterna hanteras.'], 400);
 
+    $kommentar = las_kommentar($in);
     $ingenBild = empty($in['ingen_bild']) ? 0 : 1;
-    db()->prepare('INSERT INTO overgang (skapad, namn, personnummer, grupp, malsman, epost, epost_fler, mobil, klar, ingen_bild) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?)')
-        ->execute([nu(), $namn, $pnr, '', $malsman ?: null, $epost, $fler ? implode(', ', $fler) : null, $mobil ?: null, $ingenBild]);
+    db()->prepare('INSERT INTO overgang (skapad, namn, personnummer, grupp, malsman, epost, epost_fler, mobil, klar, ingen_bild, kommentar) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)')
+        ->execute([nu(), $namn, $pnr, '', $malsman ?: null, $epost, $fler ? implode(', ', $fler) : null, $mobil ?: null, $ingenBild, $kommentar ?: null]);
 
     $alla = array_merge([$epost], $fler);
     $sammanfattning = "Medlem: $namn (född " . substr($pnr, 0, 4) . ")\n"
         . ($malsman !== '' ? "Förälder/målsman: $malsman\n" : '')
-        . 'E-post till kontaktlistan: ' . implode(', ', $alla) . "\n" . ($mobil !== '' ? "Mobil: $mobil\n" : '');
+        . 'E-post till kontaktlistan: ' . implode(', ', $alla) . "\n" . ($mobil !== '' ? "Mobil: $mobil\n" : '')
+        . ($kommentar !== '' ? "Kommentar: $kommentar\n" : '');
     $k = konfig();
     $mejl = [
         [$k['mejl']['klubben'], 'Ny registrering 2027: ' . $namn,

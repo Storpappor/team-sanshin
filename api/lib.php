@@ -74,6 +74,10 @@ function uppgradera_tabeller(PDO $pdo): void {
         if (!$finns("SELECT ingen_bild FROM $tabell LIMIT 1")) {
             $pdo->exec("ALTER TABLE $tabell ADD COLUMN ingen_bild INT NOT NULL DEFAULT 0");
         }
+        // Fri kommentar från formuläret.
+        if (!$finns("SELECT kommentar FROM $tabell LIMIT 1")) {
+            $pdo->exec("ALTER TABLE $tabell ADD COLUMN kommentar TEXT");
+        }
     }
 }
 

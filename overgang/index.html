@@ -7,7 +7,7 @@
 <title>Registrera på Team Sanshin 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../stil.css">
+<link rel="stylesheet" href="../stil.css?v=20261208">
 <style>
   body{padding-bottom:40px}
   .ov{padding-top:8px;padding-bottom:48px}
@@ -62,6 +62,7 @@
     <div id="fler-epost"></div>
     <button class="lagg-till" type="button" id="lagg-till-epost">+ Lägg till en e-postadress till</button>
     <div class="field"><label for="mobil">Mobil (valfritt)</label><input id="mobil" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="kommentar">Kommentar (valfritt)</label><textarea id="kommentar" rows="3" maxlength="1000"></textarea></div>
     <div class="gomd" aria-hidden="true"><label for="webbplats">Lämna tomt</label><input id="webbplats" type="text" tabindex="-1" autocomplete="off"></div>
 
     <!-- UTKAST: integritetstexten ska godkännas av klubben. -->
@@ -146,7 +147,7 @@
     var knapp = $('skicka'); knapp.disabled = true; knapp.textContent = 'Skickar …';
     fetch('../api/index.php?do=overgang', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({
       namn: $('namn').value, personnummer: $('pnr').value, malsman: $('malsman').value,
-      epost: $('epost').value, epost_fler: fler, mobil: $('mobil').value, godkann: $('godkann').checked,
+      epost: $('epost').value, epost_fler: fler, mobil: $('mobil').value, kommentar: $('kommentar').value, godkann: $('godkann').checked,
       webbplats: $('webbplats').value, tid: Date.now() - visad
     })}).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.fel || ''); });
@@ -162,7 +163,7 @@
 
   // Nästa familjemedlem: behåll kontaktuppgifterna, töm resten.
   $('en-till').addEventListener('click', function () {
-    ['namn', 'pnr', 'malsman'].forEach(function (id) { $(id).value = ''; });
+    ['namn', 'pnr', 'malsman', 'kommentar'].forEach(function (id) { $(id).value = ''; });
     $('godkann').checked = false; $('malsman-falt').hidden = true;
     visad = Date.now(); $('done').hidden = true; $('form').hidden = false; $('namn').focus();
   });
