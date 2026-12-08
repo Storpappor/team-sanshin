@@ -39,7 +39,7 @@
       j.pass.forEach(function(p){
         if(p.datum!==last){last=p.datum;var d=toDate(p.datum);day=mk('div','day');day.appendChild(mk('h3',null,DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]));grid.appendChild(day);}
         day.appendChild(session(p.tid,(p.extra?'Extrapass: ':'')+p.grupp,
-          p.installt?'Inställt'+(p.orsak?': '+p.orsak:''):p.ledare.length?'Leds av '+p.ledare.join(' och '):'Instruktör meddelas',p.installt,p.kategori));
+          p.installt?'Inställt'+(p.orsak?': '+p.orsak:''):p.ledare.length?'Leds av '+p.ledare.join(' och '):'',p.installt,p.kategori));
       });
       if(!j.pass.length)grid.appendChild(mk('p','note','Ingen träning den här veckan.'));
       fit();
