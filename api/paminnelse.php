@@ -11,6 +11,15 @@ if (PHP_SAPI !== 'cli') {
     if ($nyckel === '' || !hash_equals($nyckel, (string)($_GET['nyckel'] ?? ''))) svara(['fel' => 'Ingen åtkomst.'], 403);
 }
 
+// Pausad tills vidare på klubbens begäran. Sätt till false för att slå på igen.
+// Inga pass markeras som påminda under pausen, så de tas med när påminnelserna slås på.
+const PAMINNELSER_PAUSADE = true;
+if (PAMINNELSER_PAUSADE) {
+    $svar = ['pausad' => true, 'mejl_skickade' => 0];
+    if (PHP_SAPI === 'cli') { echo json_encode($svar, JSON_UNESCAPED_UNICODE), "\n"; exit; }
+    svara($svar);
+}
+
 $pdo = db();
 $redan = array_flip($pdo->query('SELECT pass FROM paminnelse')->fetchAll(PDO::FETCH_COLUMN));
 $tomma = array_values(array_filter(kommande_pass((int)konfig()['paminn_dagar'] + 1),
